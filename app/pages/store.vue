@@ -79,7 +79,20 @@ onBeforeUnmount(() => {
 
 <template>
 	<div>
-		<Hero>Focus <span>store</span></Hero>
+		<div class="store-hero">
+			<NuxtImg
+				src="/team/focus-team-store.jpg"
+				alt=""
+				aria-hidden="true"
+				format="webp"
+				width="2000"
+				height="1500"
+				class="store-hero-photo"
+			/>
+			<div class="container store-hero-content">
+				<h1>Focus <span>store</span></h1>
+			</div>
+		</div>
 		<div class="container mx-auto py-12">
 			<div :id="`my-store-${storeId}`"></div>
 		</div>
@@ -87,6 +100,46 @@ onBeforeUnmount(() => {
 </template>
 
 <style>
+	/* Header: team photo behind a Midnight Black overlay, darkest behind the heading */
+	.store-hero {
+		position: relative;
+		display: flex;
+		align-items: flex-end;
+		height: 45vh;
+		min-height: 320px;
+		overflow: hidden;
+		background-color: var(--midnight);
+	}
+	.store-hero-photo {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 20%;
+	}
+	.store-hero::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(0deg, rgba(23, 29, 26, 0.95) 0%, rgba(23, 29, 26, 0.4) 55%, rgba(23, 29, 26, 0.25) 100%),
+			linear-gradient(90deg, rgba(23, 29, 26, 0.5) 0%, rgba(23, 29, 26, 0) 60%);
+	}
+	@media (min-width: 1024px) {
+		.store-hero {
+			height: 60vh;
+		}
+		.store-hero-photo {
+			object-position: center 38%;
+		}
+	}
+	.store-hero-content {
+		position: relative;
+		z-index: 1;
+		padding-bottom: 2rem;
+	}
+
 	/* Breadcrumbs start at "Focus Flooring" instead of "Store" (same as Envision's store page) */
 	#my-store-15518248 .ec-breadcrumbs:has(a[data-category-id='156562751']) a[data-category-id='0'],
 	#my-store-15518248 .ec-breadcrumbs:has(a[data-category-id='156562751']) a[data-category-id='0'] + .breadcrumbs__delimiter {
