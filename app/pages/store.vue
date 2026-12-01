@@ -140,6 +140,11 @@ onBeforeUnmount(() => {
 		padding-bottom: 2rem;
 	}
 
+	/* Store section titles (Women, Winter...): Focus Slate instead of the site's white heading color */
+	#my-store-15518248 h1 {
+		color: #414042;
+	}
+
 	/* Breadcrumbs start at "Focus Flooring" instead of "Store" (same as Envision's store page) */
 	#my-store-15518248 .ec-breadcrumbs:has(a[data-category-id='156562751']) a[data-category-id='0'],
 	#my-store-15518248 .ec-breadcrumbs:has(a[data-category-id='156562751']) a[data-category-id='0'] + .breadcrumbs__delimiter {
