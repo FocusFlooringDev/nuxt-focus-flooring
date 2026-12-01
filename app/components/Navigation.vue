@@ -1,15 +1,4 @@
 <script setup>
-	function handleBuy(e) {
-	
-		const pass = window.prompt()
-		if (pass === 'FFFstore01') {
-			window.location.href =
-				'https://envision-cs.com/store/Focus-Flooring-c156562751'
-		} else {
-			return window.location
-		}
-	}
-
 	const route = useRoute()
 	// On the home page the header sits on top of the photo slideshow
 	const isHome = computed(() => route.path === '/')
@@ -78,15 +67,6 @@
 						See our process
 					</UButton>
 				</template>
-				<UButton
-					href="https://envision-cs.com/store/Focus-Flooring-c156562751"
-					@click="handleBuy(event)"
-					ref="lastFocusableElement"
-					color="focusyellow"
-					class="text-midnight-950"
-				>
-					Shop
-				</UButton>
 			</template>
 			<template #panel>
 				<UNavigationTree :links="links" />
