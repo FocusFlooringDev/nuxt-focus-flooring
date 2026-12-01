@@ -5,7 +5,7 @@ const storeId = '15518248'
 const focusCategoryId = '156562751'
 
 useSeoMeta({
-	title: 'Shop | Focus Flooring',
+	title: 'Store | Focus Flooring',
 	description: 'Focus Flooring team store.'
 })
 
